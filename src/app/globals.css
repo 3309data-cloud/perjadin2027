@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Token desain Perjadin (MASTERPLAN D-15). Nuansa: lembar peta survei — dasar hijau-kelabu pucat,
+   tinta hijau gelap, biru "tinta peta" untuk aksi. Kontras diperiksa untuk pembacaan di luar ruangan. */
+@theme {
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-ground: #eef1ea;          /* latar halaman */
+  --color-surface: #fafbf8;         /* kartu, input */
+  --color-ink: #17261f;             /* teks utama */
+  --color-ink-soft: #46574e;        /* teks sekunder */
+  --color-line: #cbd3c6;            /* garis halus */
+  --color-line-strong: #6b7a67;     /* tepi input/kontrol (kontras ≥ 3:1) */
+
+  --color-primary: #1e4d7b;
+  --color-primary-strong: #163b60;
+  --color-primary-soft: #dbe7f2;
+
+  --color-ok: #1b6b43;     --color-ok-soft: #dcefe3;
+  --color-warn: #8a5a00;   --color-warn-soft: #faedc4;
+  --color-danger: #b42318; --color-danger-strong: #8f1d14; --color-danger-soft: #fbe4e1;
+
+  --radius-control: 0.5rem;
+  --radius-surface: 0.875rem;
+
+  --text-title: 1.5rem;     --text-title--line-height: 1.25;
+  --text-heading: 1.125rem; --text-heading--line-height: 1.35;
+}
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(-8px); } }
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
